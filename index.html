@@ -1,44 +1,160 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3eaff"><meta name="description" content="Bouloche, ton petit compagnon numérique.">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3eaff">
+<meta name="description" content="Bouloche, ton compagnon numérique.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
 <title>Bouloche</title>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><span class="spark">✦</span><div><b id="brandName">Bouloche</b><small>ton compagnon numérique</small></div></div><button class="round" id="settingsBtn" aria-label="Personnaliser">⚙</button></header>
+<header>
+  <div class="brand">
+    <span class="spark">✦</span>
+    <div><b id="brandName">Bouloche</b><small>ton compagnon numérique</small></div>
+  </div>
+  <button class="round" id="settingsBtn">⚙</button>
+</header>
+
 <main>
 <section class="hero">
-<div class="status"><span class="dot"></span> toujours là pour toi</div>
-<div class="monster-wrap"><div class="monster" id="monster"><div class="horn h1"></div><div class="horn h2"></div><div class="ear e1"></div><div class="ear e2"></div><div class="body"><div class="cheek c1"></div><div class="cheek c2"></div><div class="eyes"><i></i><i></i></div><div class="mouth"></div><div class="belly"></div></div><div class="feet"><i></i><i></i></div></div></div>
-<h1>Salut, <span id="helloName">Livia</span> !</h1><p id="moodLine">Je suis prêt pour une nouvelle journée avec toi.</p>
-<div class="quick"><button data-prompt="Aide-moi à organiser ma journée">☀️ Organiser ma journée</button><button data-prompt="Donne-moi une idée amusante">✨ Une idée ?</button></div>
+  <div class="status"><span class="dot"></span> toujours là pour toi</div>
+
+  <div class="monster-wrap">
+    <div class="monster" id="monster">
+      <div class="horn h1"></div>
+      <div class="horn h2"></div>
+      <div class="ear e1"></div>
+      <div class="ear e2"></div>
+      <div class="body">
+        <div class="fur-texture"></div>
+        <div class="eyes" id="monsterEyes"><i></i></div>
+        <div class="cheek c1"></div>
+        <div class="cheek c2"></div>
+        <div class="mouth"></div>
+        <div class="belly"></div>
+      </div>
+      <div class="arms"><i></i><i></i></div>
+      <div class="feet"><i></i><i></i></div>
+      <div class="accessory" id="monsterAccessory"></div>
+    </div>
+  </div>
+
+  <h1>Salut, <span id="helloName">Livia</span> !</h1>
+  <p id="moodLine">Je suis prêt pour une nouvelle journée avec toi.</p>
+  <div class="quick">
+    <button data-prompt="Aide-moi à organiser ma journée">☀️ Organiser ma journée</button>
+    <button data-prompt="Donne-moi une idée amusante">✨ Une idée ?</button>
+  </div>
 </section>
-<nav class="tabs"><button class="tab active" data-tab="chat">💬 Discussion</button><button class="tab" data-tab="tasks">📅 Mes tâches</button><button class="tab" data-tab="memory">🧠 Ma mémoire</button><button class="tab" data-tab="look">🎨 Son look</button></nav>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="chat">💬 Discussion</button>
+  <button class="tab" data-tab="tasks">📅 Mes tâches</button>
+  <button class="tab" data-tab="memory">🧠 Ma mémoire</button>
+  <button class="tab" data-tab="look">🎨 Atelier</button>
+</nav>
+
 <section class="panel active" id="chat">
-<div class="chatlog" id="chatlog"><div class="bubble bot">Coucou ! Moi, c'est Bouloche. Je peux discuter avec toi, t'aider à t'organiser et garder les petites notes que tu choisis de me confier. 🫧</div></div>
-<form id="chatForm"><input id="chatInput" autocomplete="off" placeholder="Écris à Bouloche…" maxlength="500"><button class="send" aria-label="Envoyer">➤</button></form>
-<p class="hint">Prototype : mes réponses sont locales et programmées, pas encore générées par une IA en ligne.</p>
+  <div class="chatlog" id="chatlog">
+    <div class="bubble bot">Coucou ! Moi, c'est Bouloche. Je peux discuter avec toi et t'aider à t'organiser !</div>
+  </div>
+  <form id="chatForm">
+    <input id="chatInput" autocomplete="off" placeholder="Écris à Bouloche…" maxlength="500">
+    <button class="send" aria-label="Envoyer">➤</button>
+  </form>
+  <p class="hint">Mes réponses sont actuellement programmées. Je ne suis pas encore relié à une vraie IA.</p>
 </section>
+
 <section class="panel" id="tasks">
-<h2>Mon petit planning</h2><p class="muted">Ajoute les choses que tu veux penser à faire.</p>
-<form id="taskForm"><input id="taskInput" placeholder="Ex. Préparer mon sac" maxlength="120"><button class="primary">Ajouter</button></form><ul id="taskList"></ul>
+  <h2>Mon petit planning</h2>
+  <p class="muted">Ajoute les choses que tu veux penser à faire.</p>
+  <form id="taskForm">
+    <input id="taskInput" placeholder="Ex. Préparer mon sac" maxlength="120">
+    <button class="primary">Ajouter</button>
+  </form>
+  <ul id="taskList"></ul>
 </section>
+
 <section class="panel" id="memory">
-<h2>Les notes de Bouloche</h2><p class="muted">Enregistre les informations que tu souhaites retrouver. Elles restent sur cet appareil.</p>
-<form id="noteForm"><input id="noteInput" placeholder="Une idée ou une préférence…" maxlength="180"><button class="primary">Enregistrer</button></form><ul id="noteList"></ul>
+  <h2>Les notes de Bouloche</h2>
+  <p class="muted">Enregistre les informations que tu souhaites retrouver.</p>
+  <form id="noteForm">
+    <input id="noteInput" placeholder="Une idée ou une préférence…" maxlength="180">
+    <button class="primary">Enregistrer</button>
+  </form>
+  <ul id="noteList"></ul>
 </section>
+
 <section class="panel" id="look">
-<h2>Atelier de Bouloche</h2><p class="muted">Change son apparence quand tu veux.</p>
-<label>Couleur du pelage<select id="fur"><option value="#b99be9">Lavande</option><option value="#8dd9c5">Menthe</option><option value="#f4a8c8">Rose</option><option value="#91b9ef">Bleu ciel</option><option value="#f0c77e">Miel</option></select></label>
-<label>Couleur des yeux<select id="eye"><option value="#49365f">Prune</option><option value="#277b70">Vert</option><option value="#28659a">Bleu</option><option value="#7d4b28">Marron</option></select></label>
-<label>Prénom du compagnon<input id="petName" maxlength="18" value="Bouloche"></label>
-<button class="primary" id="saveLook">Enregistrer son look</button>
+  <h2>L'atelier de Bouloche</h2>
+  <p class="muted">Crée ton monstre et change son apparence quand tu veux !</p>
+
+  <label>Nom du monstre
+    <input id="petName" maxlength="18" value="Bouloche">
+  </label>
+
+  <label>Forme du monstre
+    <select id="monsterShape">
+      <option value="round">Tout rond</option>
+      <option value="tall">Grand et rigolo</option>
+      <option value="fluffy">Petite boule poilue</option>
+    </select>
+  </label>
+
+  <label>Nombre d'yeux
+    <select id="eyeCount">
+      <option value="1">Un œil</option>
+      <option value="2">Deux yeux</option>
+      <option value="3">Trois yeux</option>
+    </select>
+  </label>
+
+  <label>Couleur du pelage
+    <input type="color" id="fur" value="#b99be9">
+  </label>
+
+  <label>Couleur des yeux
+    <input type="color" id="eye" value="#49365f">
+  </label>
+
+  <label>Texture du pelage
+    <select id="furStyle">
+      <option value="soft">Tout doux</option>
+      <option value="fluffy">Très duveteux</option>
+      <option value="curly">Bouclé</option>
+    </select>
+  </label>
+
+  <label>Ses cornes
+    <select id="hornStyle">
+      <option value="small">Petites cornes</option>
+      <option value="big">Grandes cornes</option>
+      <option value="none">Sans cornes</option>
+    </select>
+  </label>
+
+  <label>Ses accessoires
+    <select id="accessory">
+      <option value="none">Aucun</option>
+      <option value="glasses">Lunettes</option>
+      <option value="bow">Nœud</option>
+      <option value="hat">Chapeau</option>
+      <option value="flower">Fleur</option>
+    </select>
+  </label>
+
+  <button class="primary" id="saveLook" type="button">Enregistrer mon monstre</button>
 </section>
 </main>
-<footer>Fabriqué avec soin · Tes notes restent dans le stockage local de ce navigateur.</footer>
+
+<footer>Fabriqué avec soin · Tes personnalisations restent sur cet appareil.</footer>
 </div>
+
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
