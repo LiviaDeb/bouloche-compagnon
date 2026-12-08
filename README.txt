@@ -1,17 +1,92 @@
-BOULOCHE — prototype PWA
+# Bouloche 🐾
 
-CE QUI FONCTIONNE
-- Interface mobile avec petit monstre animé en CSS.
-- Personnalisation de son prénom, de son pelage et de ses yeux.
-- Discussion avec réponses programmées (pas une vraie IA).
-- Liste de tâches et notes sauvegardées localement dans le navigateur.
-- Fonctionnement hors ligne après le premier chargement, si l'hébergement le permet.
+**Ton petit compagnon numérique personnalisable !**
 
-OUVRIR
-Ouvrir index.html dans un navigateur pour tester. Pour installer comme une application, le site doit être publié en HTTPS et le navigateur Android doit proposer « Ajouter à l'écran d'accueil » / « Installer ».
+Bouloche est un projet de Progressive Web App (PWA) conçu pour devenir un compagnon virtuel animé, intelligent et entièrement personnalisable.
 
-IMPORTANT — IA
-Ce prototype n'envoie aucune donnée à un service d'IA. Pour ajouter une vraie IA, il faudra choisir un fournisseur dont les conditions autorisent explicitement une application destinée à une personne mineure, et configurer la connexion de manière sécurisée avec l'aide d'un parent. Ne jamais placer une clé API secrète dans app.js ou dans le navigateur.
+## ✨ Le concept
 
-CONFIDENTIALITÉ
-Les tâches, notes et préférences sont stockées dans localStorage sur cet appareil. Elles peuvent disparaître si les données du navigateur sont effacées. N'y inscris pas de mots de passe, adresse, numéro de téléphone ou informations très personnelles.
+Créer un petit monstre virtuel qui accompagne son utilisateur au quotidien : discuter, aider, organiser, apprendre et évoluer avec lui.
+
+## 🐻 Personnalisation du monstre
+
+L'objectif est de proposer une personnalisation très complète :
+
+- Prénom du monstre
+- Forme du corps
+- Couleur et texture du pelage
+- Forme et couleur des yeux
+- Oreilles
+- Cornes facultatives
+- Pattes
+- Bouche et expressions
+- Accessoires et vêtements
+- Personnalité
+
+Le monstre doit être animé et pouvoir réagir aux interactions.
+
+## 🧠 Intelligence artificielle
+
+Fonctionnalités envisagées :
+
+- Conversations naturelles
+- Aide aux devoirs
+- Explications et apprentissage
+- Organisation quotidienne
+- Gestion des tâches
+- Aide aux projets et idées
+- Mémorisation de préférences utiles
+
+Une IA externe gratuite pourra être intégrée si ses conditions autorisent l'utilisation par des mineurs. Aucune clé secrète ne devra être exposée dans le code public.
+
+## 📱 Application mobile
+
+Bouloche est développé comme une PWA :
+
+- Interface pensée pour les smartphones
+- Installation sur l'écran d'accueil
+- Design moderne et pastel
+- Navigation simple
+- Animations
+- Possibilité de partager le lien avec des amies
+
+## 💾 Sauvegarde
+
+Dans la première version, les personnalisations, tâches et notes sont sauvegardées localement sur l'appareil.
+
+Une sauvegarde en ligne sécurisée pourra être envisagée plus tard.
+
+## 👯 Une application partageable
+
+Chaque personne pourra, à terme, installer la même application et créer son propre Bouloche.
+
+Une fonctionnalité future pourrait permettre de créer une famille de Bouloches et de les partager entre amies.
+
+## 🎨 Univers graphique
+
+- Couleurs pastel
+- Ambiance douce et chaleureuse
+- Monstre mignon et expressif
+- Interface inspirée des applications modernes
+- Personnalisation poussée
+
+## 🛠️ Technologies
+
+- HTML
+- CSS
+- JavaScript
+- Progressive Web App
+- Service Worker
+- GitHub Pages
+
+## 🚀 Développement
+
+**Version 1 :** interface mobile, monstre animé, personnalisation, tâches et notes.
+
+**Version 2 :** intelligence artificielle adaptée et conversations.
+
+**Version 3 :** comptes sécurisés, sauvegarde en ligne et partage entre Bouloches.
+
+---
+
+*Bouloche — Un compagnon à ton image.*
