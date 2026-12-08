@@ -117,7 +117,9 @@ $("#saveLook").addEventListener("click", () => {
 
 $$(".tab").forEach(button => {
   button.addEventListener("click", () => {
-    $$(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
+    $$(".tab").forEach(tab =>
+      tab.classList.toggle("active", tab === button)
+    );
 
     $$(".panel").forEach(panel => {
       panel.classList.toggle("active", panel.id === button.dataset.tab);
@@ -186,42 +188,6 @@ $("#noteForm").addEventListener("submit", event => {
 
 /* Discussion avec Bouloche */
 
-function answer(message) {
-  const text = message.toLowerCase();
-
-  if (/bonjour|salut|coucou|hello/.test(text)) {
-    return "Coucou ! Ça me fait plaisir de discuter avec toi. Qu'est-ce qu'on prépare aujourd'hui ?";
-  }
-
-  if (/journée|organis|planning|tâche/.test(text)) {
-    return tasks.length
-      ? "Voici ce que tu as noté : " + tasks.join(", ") + ". On peut choisir par quoi commencer !"
-      : "On peut commencer par noter tes activités dans l'onglet « Mes tâches ».";
-  }
-
-  if (/idée|ennui|amus/.test(text)) {
-    return "Et si tu choisissais une mini activité créative, un jeu de culture générale ou une petite balade avec quelqu'un de ta famille ?";
-  }
-
-  if (/école|devoir|révis/.test(text)) {
-    return "Je peux t'aider à organiser tes révisions. Écris la matière et ce que tu dois étudier !";
-  }
-
-  if (/triathlon|vélo|course|natation|nage/.test(text)) {
-    return "Tu peux noter tes entraînements et ton matériel dans tes tâches. Pense aussi à garder du temps pour récupérer !";
-  }
-
-  if (/merci/.test(text)) {
-    return "Avec plaisir !";
-  }
-
-  if (/qui es-tu|ton nom/.test(text)) {
-    return "Je suis " + settings.name + ", ton petit compagnon numérique !";
-  }
-
-  return "J'ai bien reçu ton message ! Pour le moment, je fonctionne avec des réponses programmées. Je ne suis pas encore relié à une vraie IA, mais je peux déjà t'aider avec tes notes, tes tâches et ton organisation.";
-}
-
 function addBubble(message, who) {
   const bubble = document.createElement("div");
 
@@ -230,9 +196,13 @@ function addBubble(message, who) {
 
   $("#chatlog").appendChild(bubble);
   $("#chatlog").scrollTop = $("#chatlog").scrollHeight;
+
+  return bubble;
 }
 
-function send(message) {
+/* Connexion à l'intelligence artificielle */
+
+async function send(message) {
   message = message.trim();
 
   if (!message) return;
@@ -240,10 +210,45 @@ function send(message) {
   addBubble(message, "user");
   $("#chatInput").value = "";
 
-  setTimeout(() => {
-    addBubble(answer(message), "bot");
-  }, 250);
+  const botBubble = addBubble("Bouloche réfléchit...", "bot");
+
+  try {
+    const response = await fetch(
+      "https://bouloche-ia.debonnetlivia.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message:
+            "Tu es Bouloche, un petit compagnon numérique gentil, drôle et encourageant. Tu réponds toujours en français, avec des phrases simples et adaptées à ton utilisateur. Son nom est " +
+            settings.name +
+            ". Voici son message : " +
+            message
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.reply) {
+      throw new Error("Erreur de connexion avec Gemini");
+    }
+
+    botBubble.textContent = data.reply;
+
+  } catch (error) {
+    botBubble.textContent =
+      "Oups ! Je n'arrive pas à me connecter. Réessaie dans un instant.";
+
+    console.error(error);
+  }
+
+  $("#chatlog").scrollTop = $("#chatlog").scrollHeight;
 }
+
+/* Envoyer un message */
 
 $("#chatForm").addEventListener("submit", event => {
   event.preventDefault();
